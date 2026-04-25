@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楚国漆器 — 永不褪色的东方之美</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CSS Reset & Variables ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cinnabar: #C23A2B;
+            --cinnabar-dark: #8B1A1A;
+            --cinnabar-light: #E85D4A;
+            --gold: #D4A853;
+            --gold-light: #F0D48A;
+            --black-deep: #0A0A0A;
+            --black: #1A1A1A;
+            --black-light: #2A2A2A;
+            --cream: #F5E6D0;
+            --cream-light: #FFF8F0;
+            --text-primary: #F5E6D0;
+            --text-secondary: #B8A898;
+            --text-dark: #2A2A2A;
+            --border-gold: rgba(212, 168, 83, 0.3);
+            --shadow-gold: rgba(212, 168, 83, 0.15);
+            --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+            --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--black-deep);
+            background-image: url('images/bg_pattern.jpg');
+            background-attachment: fixed;
+            background-size: auto 100vh;
+            background-position: center top;
+            background-repeat: no-repeat;
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        /* Global overlay to ensure text readability over background */
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: 0;
+            background: rgba(10, 10, 10, 0.82);
+            pointer-events: none;
+        }
+        body > * { position: relative; z-index: 1; }
+
+        /* ========== Scrollbar ========== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--black-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--cinnabar-dark); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--cinnabar); }
+
+        /* ========== Navigation ========== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+            padding: 0.7rem 2rem;
+        }
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.4rem; font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 4px;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none; font-size: 0.9rem;
+            letter-spacing: 2px; position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 1px; background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span {
+            width: 25px; height: 2px; background: var(--gold);
+            transition: all 0.3s;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(194, 58, 43, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(194, 58, 43, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(212, 168, 83, 0.05) 0%, transparent 60%),
+                rgba(10, 10, 10, 0.6);
+        }
+        /* Decorative cloud pattern overlay */
+        .hero-pattern {
+            position: absolute; inset: 0; opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50 100 Q75 60 100 100 Q125 140 150 100' fill='none' stroke='%23D4A853' stroke-width='1'/%3E%3Cpath d='M30 130 Q55 90 80 130 Q105 170 130 130' fill='none' stroke='%23D4A853' stroke-width='1'/%3E%3Cpath d='M70 70 Q95 30 120 70 Q145 110 170 70' fill='none' stroke='%23D4A853' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 2rem; }
+        .hero-subtitle {
+            font-size: 0.9rem; letter-spacing: 8px; color: var(--gold);
+            text-transform: uppercase; margin-bottom: 1.5rem;
+            opacity: 0; animation: fadeUp 1s 0.3s forwards;
+        }
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900; line-height: 1.2;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--gold) 50%, var(--cinnabar-light) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0; animation: fadeUp 1s 0.6s forwards;
+        }
+        .hero-desc {
+            margin-top: 2rem; font-size: 1.1rem; color: var(--text-secondary);
+            line-height: 2; max-width: 600px; margin-left: auto; margin-right: auto;
+            opacity: 0; animation: fadeUp 1s 0.9s forwards;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            color: var(--gold); font-size: 0.8rem; letter-spacing: 3px;
+            opacity: 0; animation: fadeUp 1s 1.2s forwards;
+        }
+        .hero-scroll .scroll-line {
+            width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ========== Section Common ========== */
+        section { padding: 6rem 2rem; position: relative; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-header {
+            text-align: center; margin-bottom: 4rem;
+        }
+        .section-label {
+            font-size: 0.8rem; letter-spacing: 6px; color: var(--gold);
+            text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700; color: var(--cream);
+            margin-bottom: 1rem;
+        }
+        .section-divider {
+            width: 60px; height: 2px; margin: 1.5rem auto;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .section-desc {
+            color: var(--text-secondary); max-width: 700px;
+            margin: 0 auto; font-size: 1rem;
+        }
+
+        /* ========== History Section ========== */
+        .history { background: rgba(26, 26, 26, 0.88); }
+        .timeline {
+            position: relative; max-width: 900px; margin: 0 auto;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+            width: 2px; background: linear-gradient(to bottom, var(--cinnabar), var(--gold), var(--cinnabar));
+        }
+        .timeline-item {
+            position: relative; margin-bottom: 3rem; padding-left: 2rem;
+            opacity: 0; transform: translateX(-20px);
+            transition: all 0.6s ease;
+        }
+        .timeline-item.visible {
+            opacity: 1; transform: translateX(0);
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -29px; top: 8px;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--cinnabar);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 10px rgba(194, 58, 43, 0.5);
+        }
+        .timeline-era {
+            font-family: var(--font-serif);
+            font-size: 1.1rem; color: var(--gold);
+            margin-bottom: 0.3rem; font-weight: 600;
+        }
+        .timeline-period {
+            font-size: 0.8rem; color: var(--cinnabar-light);
+            letter-spacing: 2px; margin-bottom: 0.8rem;
+        }
+        .timeline-text {
+            color: var(--text-secondary); font-size: 0.95rem; line-height: 1.9;
+        }
+
+        /* ========== Craft Section ========== */
+        .craft { background: rgba(10, 10, 10, 0.85); }
+        .craft-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .craft-card {
+            background: var(--black-light);
+            border: 1px solid rgba(212, 168, 83, 0.1);
+            border-radius: 12px; padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .craft-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cinnabar), var(--gold));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.4s;
+        }
+        .craft-card:hover::before { transform: scaleX(1); }
+        .craft-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .craft-icon {
+            width: 50px; height: 50px; margin-bottom: 1.5rem;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(194, 58, 43, 0.15); border-radius: 10px;
+            font-size: 1.5rem;
+        }
+        .craft-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem; color: var(--cream); margin-bottom: 1rem;
+        }
+        .craft-card p {
+            color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;
+        }
+        .craft-card ul {
+            list-style: none; margin-top: 1rem;
+        }
+        .craft-card ul li {
+            color: var(--text-secondary); font-size: 0.9rem;
+            padding: 0.3rem 0; padding-left: 1.2rem;
+            position: relative;
+        }
+        .craft-card ul li::before {
+            content: '◆'; position: absolute; left: 0;
+            color: var(--cinnabar); font-size: 0.5rem; top: 0.6rem;
+        }
+
+        /* ========== Art Features Section ========== */
+        .art-features {
+            background: rgba(26, 26, 26, 0.88);
+            overflow: hidden;
+        }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .feature-panel {
+            padding: 3rem 2rem; text-align: center;
+            border: 1px solid rgba(212, 168, 83, 0.08);
+            border-radius: 12px; transition: all 0.4s;
+            background: var(--black-light);
+        }
+        .feature-panel:hover {
+            border-color: var(--border-gold);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .feature-icon {
+            width: 80px; height: 80px; margin: 0 auto 1.5rem;
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 2rem;
+        }
+        .feature-icon.color-icon {
+            background: linear-gradient(135deg, var(--cinnabar), var(--black-deep));
+            border: 2px solid var(--cinnabar);
+        }
+        .feature-icon.pattern-icon {
+            background: linear-gradient(135deg, var(--gold), var(--black-deep));
+            border: 2px solid var(--gold);
+        }
+        .feature-icon.shape-icon {
+            background: linear-gradient(135deg, var(--cinnabar-light), var(--black-deep));
+            border: 2px solid var(--cinnabar-light);
+        }
+        .feature-panel h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem; color: var(--cream); margin-bottom: 1rem;
+        }
+        .feature-panel p {
+            color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8;
+        }
+        .pattern-tags {
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+            justify-content: center; margin-top: 1.5rem;
+        }
+        .pattern-tag {
+            padding: 0.3rem 1rem; border-radius: 20px;
+            font-size: 0.8rem; border: 1px solid var(--border-gold);
+            color: var(--gold); background: rgba(212, 168, 83, 0.05);
+            transition: all 0.3s;
+        }
+        .pattern-tag:hover {
+            background: rgba(212, 168, 83, 0.15);
+        }
+
+        /* ========== Gallery Section ========== */
+        .gallery { background: rgba(10, 10, 10, 0.85); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative; border-radius: 12px;
+            overflow: hidden; cursor: pointer;
+            aspect-ratio: 4/3;
+            background: var(--black-light);
+            border: 1px solid rgba(212, 168, 83, 0.08);
+            transition: all 0.4s;
+        }
+        .gallery-item:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .gallery-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .gallery-item:hover .gallery-img { transform: scale(1.08); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.4) 40%, transparent 100%);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 1.5rem; transition: all 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            background: linear-gradient(to top, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.2) 100%);
+        }
+        .gallery-name {
+            font-family: var(--font-serif);
+            font-size: 1.15rem; color: var(--cream);
+            margin-bottom: 0.3rem; font-weight: 600;
+        }
+        .gallery-meta {
+            font-size: 0.8rem; color: var(--gold);
+            letter-spacing: 1px; margin-bottom: 0.5rem;
+        }
+        .gallery-desc {
+            font-size: 0.85rem; color: var(--text-secondary);
+            line-height: 1.7;
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s;
+            opacity: 0;
+        }
+        .gallery-item:hover .gallery-desc {
+            max-height: 200px; opacity: 1;
+        }
+
+        /* ========== Lightbox ========== */
+        .lightbox {
+            display: none; position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.95);
+            align-items: center; justify-content: center;
+            padding: 2rem;
+            animation: lbFadeIn 0.3s ease;
+        }
+        @keyframes lbFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-content {
+            max-width: 1100px; width: 100%;
+            background: var(--black-light);
+            border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--border-gold);
+            max-height: 90vh; overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .lightbox-img-wrap {
+            background: var(--black-deep);
+            display: flex; align-items: center; justify-content: center;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        .lightbox-img {
+            width: 100%; height: 100%; object-fit: contain;
+            max-height: 85vh;
+        }
+        .lightbox-info {
+            padding: 2.5rem;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .lightbox-info h2 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem; color: var(--cream); margin-bottom: 0.6rem;
+            font-weight: 700;
+        }
+        .lightbox-info .lb-meta {
+            font-size: 0.85rem; color: var(--gold); margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+        .lightbox-info .lb-desc-label {
+            font-size: 0.75rem; color: var(--cinnabar-light);
+            letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .lightbox-info p {
+            color: var(--text-secondary); font-size: 0.95rem; line-height: 2;
+        }
+        .lightbox-close {
+            position: fixed; top: 1.5rem; right: 2rem;
+            background: rgba(26, 26, 26, 0.8); border: 1px solid var(--border-gold);
+            color: var(--gold);
+            font-size: 1.2rem; cursor: pointer; z-index: 2001;
+            width: 44px; height: 44px; display: flex;
+            align-items: center; justify-content: center;
+            border-radius: 50%; transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        .lightbox-close:hover {
+            background: rgba(194, 58, 43, 0.3);
+            border-color: var(--cinnabar);
+        }
+        @media (max-width: 768px) {
+            .lightbox { padding: 1rem; }
+            .lightbox-content {
+                grid-template-columns: 1fr;
+                max-height: 95vh;
+            }
+            .lightbox-img-wrap { min-height: 250px; max-height: 40vh; }
+            .lightbox-info { padding: 1.5rem; }
+            .lightbox-info h2 { font-size: 1.3rem; }
+        }
+
+        /* ========== Cultural Section ========== */
+        .cultural { background: rgba(26, 26, 26, 0.88); }
+        .cultural-content {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: center;
+        }
+        .cultural-visual {
+            position: relative; aspect-ratio: 1;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cultural-circle {
+            width: 300px; height: 300px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(194, 58, 43, 0.2), transparent);
+            border: 1px solid rgba(194, 58, 43, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            animation: rotateSlow 30s linear infinite;
+        }
+        .cultural-circle-inner {
+            width: 200px; height: 200px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 168, 83, 0.15), transparent);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            display: flex; align-items: center; justify-content: center;
+            animation: rotateSlow 20s linear infinite reverse;
+            font-family: var(--font-serif);
+            font-size: 2.5rem; color: var(--gold);
+        }
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .cultural-text h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem; color: var(--cream); margin-bottom: 1.5rem;
+        }
+        .cultural-list { list-style: none; }
+        .cultural-list li {
+            padding: 1rem 0; border-bottom: 1px solid rgba(212, 168, 83, 0.1);
+            color: var(--text-secondary); font-size: 0.95rem;
+            display: flex; gap: 1rem; align-items: flex-start;
+        }
+        .cultural-list li .num {
+            color: var(--cinnabar); font-family: var(--font-serif);
+            font-size: 1.2rem; font-weight: 700; min-width: 30px;
+        }
+
+        /* ========== Quote Section ========== */
+        .quote-section {
+            padding: 8rem 2rem; text-align: center;
+            background:
+                radial-gradient(ellipse at center, rgba(194, 58, 43, 0.08), transparent 70%),
+                rgba(10, 10, 10, 0.85);
+        }
+        .quote-mark {
+            font-family: var(--font-serif);
+            font-size: 6rem; color: var(--cinnabar); line-height: 1;
+            opacity: 0.5;
+        }
+        .quote-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: var(--cream); max-width: 800px;
+            margin: 1rem auto; line-height: 1.8;
+            font-weight: 400;
+        }
+        .quote-author {
+            color: var(--gold); font-size: 0.9rem;
+            letter-spacing: 3px; margin-top: 1.5rem;
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            padding: 3rem 2rem; text-align: center;
+            border-top: 1px solid rgba(212, 168, 83, 0.1);
+            background: rgba(10, 10, 10, 0.9);
+        }
+        footer p {
+            color: var(--text-secondary); font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        footer .footer-brand {
+            font-family: var(--font-serif);
+            color: var(--gold); font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== Back to Top ========== */
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 45px; height: 45px; border-radius: 50%;
+            background: var(--cinnabar); border: none;
+            color: var(--cream); font-size: 1.2rem;
+            cursor: pointer; z-index: 999;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible {
+            opacity: 1; visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--cinnabar-dark);
+            transform: translateY(-3px);
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-toggle { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                padding: 2rem; gap: 1.5rem;
+                border-bottom: 1px solid var(--border-gold);
+            }
+            .features-grid { grid-template-columns: 1fr; }
+            .cultural-content { grid-template-columns: 1fr; }
+            .cultural-visual { display: none; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .craft-grid { grid-template-columns: 1fr; }
+            section { padding: 4rem 1.5rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* ========== Animations ========== */
+        .fade-in {
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1; transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== Navigation ========== -->
+<nav id="navbar">
+    <a href="#" class="nav-logo">楚漆</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#history">历史沿革</a></li>
+        <li><a href="#craft">制作工艺</a></li>
+        <li><a href="#art">艺术特色</a></li>
+        <li><a href="#gallery">珍品画廊</a></li>
+        <li><a href="#culture">文化意义</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- ========== Hero ========== -->
+<section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+        <p class="hero-subtitle">楚国漆器研究</p>
+        <h1 class="hero-title">永不褪色的<br>东方之美</h1>
+        <p class="hero-desc">
+            两千多年前，楚国工匠以漆树之液为墨，以天地万物为师，
+            创造出璀璨夺目的漆器文明。红与黑的交响，凤与龙的共舞，
+            至今仍闪耀着不朽的光芒。
+        </p>
+    </div>
+    <div class="hero-scroll">
+        <span>向下探索</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ========== History ========== -->
+<section class="history" id="history">
+    <div class="section-container">
+        <div class="section-header fade-in">
+            <p class="section-label">Historical Background</p>
+            <h2 class="section-title">历史沿革</h2>
+            <div class="section-divider"></div>
+            <p class="section-desc">
+                楚国漆器横跨西周晚期至战国晚期约五百年，在战国中期达到鼎盛，
+                代表着先秦时期中国漆器工艺的最高水平。
+            </p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-era">起源阶段</div>
+                <div class="timeline-period">西周晚期 — 春秋早期</div>
+                <p class="timeline-text">
+                    楚国地处长江中游，盛产漆树，天然资源得天独厚。考古发现表明，早在新石器时代河姆渡文化遗址就出土了朱漆木碗。商周时期，武汉盘龙城遗址已使用彩绘漆雕花板，说明漆器制作工艺已有较高水准。
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">发展阶段</div>
+                <div class="timeline-period">春秋中晚期</div>
+                <p class="timeline-text">
+                    楚国漆器开始形成自身特色。湖北当阳赵巷四号春秋墓出土的漆俎是这一时期的代表。漆器品类以礼器为主，常见的有鼎、俎、禁、豆等，造型庄重，纹饰古朴。
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">鼎盛阶段</div>
+                <div class="timeline-period">战国中期 — 战国晚期</div>
+                <p class="timeline-text">
+                    漆器制造业脱离木器业，成为独立的手工业部门，品类扩展到60余种，达到"无物不髹漆"的程度。曾侯乙墓出土漆木器超过230件，是战国漆器巅峰之作。楚国墓葬中出土漆器数量之多、品种之全、造型之美、髹饰之精，是其他诸侯国无可比拟的。
+                </p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">余韵与传承</div>
+                <div class="timeline-period">秦汉时期</div>
+                <p class="timeline-text">
+                    秦汉时期长江流域漆器主要为实用器具，制作技法承袭楚国。云梦睡虎地秦墓和长沙马王堆汉墓出土的漆器，代表着秦汉漆器制作工艺的最高水平，与楚文化之间存在明显的承袭关系。2011年，楚式漆器髹饰技艺被列入国家级非物质文化遗产名录。
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Craft ========== -->
+<section class="craft" id="craft">
+    <div class="section-container">
+        <div class="section-header fade-in">
+            <p class="section-label">Craftsmanship</p>
+            <h2 class="section-title">制作工艺</h2>
+            <div class="section-divider"></div>
+            <p class="section-desc">
+                楚国漆器工艺极其复杂，从选材到成器需经历数十道工序，凝聚着古代工匠的智慧与匠心。
+            </p>
+        </div>
+
+        <div class="craft-grid">
+            <div class="craft-card fade-in">
+                <div class="craft-icon">🪵</div>
+                <h3>天然材料</h3>
+                <p>楚国漆器的核心材料均取自天然：</p>
+                <ul>
+                    <li><strong>生漆（大漆）</strong> — 从漆树割取的液汁，被誉为"涂料之王"</li>
+                    <li><strong>颜料</strong> — 以朱砂为主，兼用青、黄、白、绿、金、银等矿物色料</li>
+                    <li><strong>胎骨</strong> — 木材（香樟木、楠木）、竹材、皮革、陶、铜等</li>
+                </ul>
+            </div>
+
+            <div class="craft-card fade-in">
+                <div class="craft-icon">🏺</div>
+                <h3>胎体种类</h3>
+                <p>楚国漆器胎体多样，各具特色：</p>
+                <ul>
+                    <li><strong>木胎</strong> — 最常见，整木剜凿或榫卯拼接</li>
+                    <li><strong>夹纻胎</strong> — 战国中期重大技术突破，轻巧耐用</li>
+                    <li><strong>卷木胎</strong> — 薄木片卷制，适用于圆筒形器物</li>
+                    <li><strong>皮胎</strong> — 以牛皮为料，如悬鼓</li>
+                    <li><strong>竹胎</strong> — 保留竹的天然形态</li>
+                </ul>
+            </div>
+
+            <div class="craft-card fade-in">
+                <div class="craft-icon">🎨</div>
+                <h3>制作流程</h3>
+                <p>漆器制作分为三大环节：</p>
+                <ul>
+                    <li><strong>胎体制作</strong> — 选材、雕刻、拼接、打磨成型</li>
+                    <li><strong>髹漆</strong> — 反复刮漆灰、打磨、髹涂天然生漆</li>
+                    <li><strong>彩绘装饰</strong> — 将彩色漆绘制于已髹漆的表面</li>
+                </ul>
+            </div>
+
+            <div class="craft-card fade-in">
+                <div class="craft-icon">✨</div>
+                <h3>装饰技法</h3>
+                <p>楚国漆器装饰技法丰富多样：</p>
+                <ul>
+                    <li><strong>彩绘</strong> — 平涂、堆彩，几乎应用于所有楚地漆器</li>
+                    <li><strong>雕刻</strong> — 圆雕、浮雕、透雕相结合</li>
+                    <li><strong>描金</strong> — 使用金粉或金箔描绘纹饰</li>
+                    <li><strong>金属扣</strong> — 铜金银包边，既实用又华美</li>
+                    <li><strong>雕镂镶嵌</strong> — 镂空纹样并镶嵌其他材料</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Art Features ========== -->
+<section class="art-features" id="art">
+    <div class="section-container">
+        <div class="section-header fade-in">
+            <p class="section-label">Artistic Features</p>
+            <h2 class="section-title">艺术特色</h2>
+            <div class="section-divider"></div>
+            <p class="section-desc">
+                楚国漆器以红黑为主色调，纹饰飘逸灵动，造型浪漫神秘，
+                是楚文化浪漫主义精神的集中体现。
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-panel fade-in">
+                <div class="feature-icon color-icon">朱</div>
+                <h3>尚赤崇黑</h3>
+                <p>
+                    楚漆器的经典色彩搭配为"朱画其内，墨染其外"，红黑对比鲜明强烈。
+                    红色象征生命与太阳，黑色象征神秘与庄重。
+                    战国中期以来更发展为青、黄、白、绿、金、银等多彩作画。
+                </p>
+            </div>
+
+            <div class="feature-panel fade-in">
+                <div class="feature-icon pattern-icon">纹</div>
+                <h3>飘逸纹饰</h3>
+                <p>
+                    楚漆器纹饰题材丰富，线条流畅飘逸，体现楚人浪漫飘逸的审美追求。
+                    从凤鸟到云纹，从龙蛇到几何，构成一个瑰丽的纹饰世界。
+                </p>
+                <div class="pattern-tags">
+                    <span class="pattern-tag">凤鸟纹</span>
+                    <span class="pattern-tag">龙纹</span>
+                    <span class="pattern-tag">云纹</span>
+                    <span class="pattern-tag">几何纹</span>
+                    <span class="pattern-tag">动物纹</span>
+                    <span class="pattern-tag">叙事漆画</span>
+                </div>
+            </div>
+
+            <div class="feature-panel fade-in">
+                <div class="feature-icon shape-icon">形</div>
+                <h3>灵动造型</h3>
+                <p>
+                    受老庄"顺物自然"思想与屈子浪漫情怀影响，大量运用仿生造型。
+                    追求自然美、奇巧美，寓动于静，静中有动，
+                    体现楚文化活泼奔放的浪漫主义风格。
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Gallery ========== -->
+<section class="gallery" id="gallery">
+    <div class="section-container">
+        <div class="section-header fade-in">
+            <p class="section-label">Masterpieces Gallery</p>
+            <h2 class="section-title">珍品画廊</h2>
+            <div class="section-divider"></div>
+            <p class="section-desc">
+                楚国漆器精品荟萃，每一件都是古代工匠智慧与艺术的结晶。
+                点击查看详细介绍。
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in" onclick="openLightbox(0)">
+                <img class="gallery-img" src="images/01_yuanyang_box.jpg" alt="彩绘乐舞图鸳鸯形盒">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">彩绘乐舞图鸳鸯形盒</div>
+                    <div class="gallery-meta">战国早期 · 曾侯乙墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">国家禁止出境展览文物，被誉为"先秦漆器之冠"。器身雕成鸳鸯浮水状，头部可360度自由转动。腹部两侧各绘一幅漆画，是最早的乐舞图像实证。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(1)">
+                <img class="gallery-img" src="images/02_hugu_drum_v2.jpg" alt="虎座凤鸟架鼓">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">虎座凤鸟架鼓</div>
+                    <div class="gallery-meta">战国时期 · 九连墩楚墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">楚文化中最具象征性的器物之一。底座以伏卧双虎为支撑，虎背各立一只昂首高歌的凤鸟，鼓悬挂于双凤之间，造型寓动于静。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(2)">
+                <img class="gallery-img" src="images/03_chema_lian.jpg" alt="彩绘人物车马出行图圆奁">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">彩绘人物车马出行图圆奁</div>
+                    <div class="gallery-meta">战国中期 · 包山楚墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">被誉为"中国最早的通景连环画"。外壁漆画描绘楚国贵族出行全过程，含26个人物、4乘车、10匹马等丰富内容。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(3)">
+                <img class="gallery-img" src="images/04_zuoping.jpg" alt="彩绘透雕动物纹座屏">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">彩绘透雕动物纹座屏</div>
+                    <div class="gallery-meta">战国时期 · 望山楚墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">国家禁止出境展览文物。在50×15厘米的空间里，运用多种雕刻手法，共雕刻55只形态各异的动物，错落交叉、回旋盘绕。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(4)">
+                <img class="gallery-img" src="images/05_xingxiu_box.jpg" alt="二十八星宿图漆衣箱">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">二十八星宿图漆衣箱</div>
+                    <div class="gallery-meta">战国早期 · 曾侯乙墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">全球现存最早的二十八星宿完整实物图。箱盖以北斗星为中心，二十八宿环绕排列，旁边绘有青龙、白虎等四象神兽。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(5)">
+                <img class="gallery-img" src="images/06_mu_jin.jpg" alt="透雕漆木禁">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">透雕漆木禁</div>
+                    <div class="gallery-meta">战国早期 · 曾侯乙墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">整块厚木雕凿，透雕+浮雕+圆雕结合。先秦漆木禁极为罕见，此件填补了周代"木禁礼制"空白，是战国木雕工艺标杆。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(6)">
+                <img class="gallery-img" src="images/07_yunwen_ding.jpg" alt="彩绘云纹漆鼎">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">彩绘云纹漆鼎</div>
+                    <div class="gallery-meta">战国时期 · 九连墩楚墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">楚国漆器礼器的代表。器身以黑漆为地，上绘红色云纹，线条流畅飘逸，展示了楚国漆器从礼器向实用器过渡期间的高超工艺水平。</div>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in" onclick="openLightbox(7)">
+                <img class="gallery-img" src="images/08_mu_lu.jpg" alt="彩绘漆木鹿">
+                <div class="gallery-overlay">
+                    <div class="gallery-name">彩绘漆木鹿</div>
+                    <div class="gallery-meta">战国早期 · 曾侯乙墓 · 湖北省博物馆</div>
+                    <div class="gallery-desc">整木雕凿的仿生漆器杰作。鹿身造型写实而略带夸张，四肢蜷卧，鹿首昂扬。鹿在楚文化中是通灵神兽，展现了楚人对自然生命的敬畏与热爱。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Lightbox ========== -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-content">
+        <div class="lightbox-img-wrap">
+            <img class="lightbox-img" id="lbImg" src="" alt="">
+        </div>
+        <div class="lightbox-info">
+            <h2 id="lbTitle"></h2>
+            <div class="lb-meta" id="lbMeta"></div>
+            <div class="lb-desc-label">文物简介</div>
+            <p id="lbDesc"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ========== Cultural Significance ========== -->
+<section class="cultural" id="culture">
+    <div class="section-container">
+        <div class="section-header fade-in">
+            <p class="section-label">Cultural Significance</p>
+            <h2 class="section-title">文化意义</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="cultural-content">
+            <div class="cultural-visual fade-in">
+                <div class="cultural-circle">
+                    <div class="cultural-circle-inner">漆</div>
+                </div>
+            </div>
+            <div class="cultural-text fade-in">
+                <h3>漆器工艺的巅峰与传承</h3>
+                <ul class="cultural-list">
+                    <li>
+                        <span class="num">壹</span>
+                        <span><strong>漆器工艺的巅峰</strong> — 楚国漆器代表了中国先秦时期漆器工艺的最高水平，是形成中国漆工艺体系的主要源头。</span>
+                    </li>
+                    <li>
+                        <span class="num">贰</span>
+                        <span><strong>技术创新的先驱</strong> — 夹纻胎（脱胎）技术的发明是漆器制胎史上的重大变革，扣器工艺为后世开辟了新方向。</span>
+                    </li>
+                    <li>
+                        <span class="num">叁</span>
+                        <span><strong>绘画艺术的宝库</strong> — 楚漆画为研究先秦绘画、音乐、礼仪、天文学提供了珍贵的图像资料。</span>
+                    </li>
+                    <li>
+                        <span class="num">肆</span>
+                        <span><strong>汉代漆器的源头</strong> — 汉代盛行的各种漆器制作技法均承袭楚国，马王堆汉墓漆器与楚文化一脉相承。</span>
+                    </li>
+                    <li>
+                        <span class="num">伍</span>
+                        <span><strong>活态非遗传承</strong> — 楚式漆器髹饰技艺于2011年列入国家级非物质文化遗产名录，至今仍在荆州等地传承发展。</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Quote ========== -->
+<section class="quote-section">
+    <div class="quote-mark">"</div>
+    <p class="quote-text fade-in">
+        千刀才成一斤漆，百磨方得一面光。<br>
+        楚人执漆为笔，以天地为卷，<br>
+        书写了一段永不褪色的东方传奇。
+    </p>
+    <p class="quote-author fade-in">— 致敬楚国漆器工匠</p>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer>
+    <p class="footer-brand">楚国漆器研究</p>
+    <p>以漆为媒，对话千年 · 楚文化数字展示</p>
+</footer>
+
+<!-- ========== Back to Top ========== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ========== JavaScript ========== -->
+<script>
+    // Gallery data
+    const galleryData = [
+        {
+            title: '彩绘乐舞图鸳鸯形盒',
+            meta: '战国早期（约公元前433年）· 湖北随州曾侯乙墓 · 现藏湖北省博物馆',
+            desc: '国家禁止出境展览文物，被誉为"先秦漆器之冠"。器身雕成鸳鸯浮水状，头部可360度自由转动（榫卯结构）。腹部两侧各绘一幅漆画：一侧为撞钟击磬图（双凤鸟为立柱，悬钟磬，半人半鸟乐师演奏），另一侧为击鼓舞蹈图（兽座建鼓，佩剑武士长袖起舞）。是最早的乐舞图像实证，为研究先秦音乐、舞蹈、绘画提供一手资料。通长20.1厘米、宽12.5厘米、高16.5厘米。',
+            img: 'images/01_yuanyang_box.jpg'
+        },
+        {
+            title: '虎座凤鸟架鼓',
+            meta: '战国时期 · 湖北枣阳九连墩2号楚墓（2002年出土）· 现藏湖北省博物馆',
+            desc: '楚文化中最具象征性的器物之一，出土达30余件。底座以伏卧双虎为支撑，虎背各立一只昂首高歌的凤鸟，鼓悬挂于双凤之间。整体髹黑漆，饰有红、黄、银白多色彩绘。造型寓动于静、静中有动，彰显楚文化的神秘与浪漫。通高约149.5厘米，连体宽约145.7厘米。是楚国乐器的典型代表，与编钟编磬配合使用。',
+            img: 'images/02_hugu_drum_v2.jpg'
+        },
+        {
+            title: '彩绘人物车马出行图圆奁',
+            meta: '战国中期（约2300多年前）· 湖北荆门包山2号楚墓（1987年出土）· 现藏湖北省博物馆',
+            desc: '夹纻胎漆器，象征漆器制胎史上的技术变革。外壁漆皮展开后是一幅长卷通景画，描绘楚国贵族出行和迎宾全过程。画面含26个人物、4乘车、10匹马、5棵树、9只鸟、2条狗和1头猪，以五棵树为转场隔断，分为初行、驱驰、出迎、相见及猪犬腾跃五个场景。被誉为"中国最早的通景连环画"和"世界上最古老的漆画"。奁盖侧壁漆画长87.4厘米、宽5.2厘米。',
+            img: 'images/03_chema_lian.jpg'
+        },
+        {
+            title: '彩绘透雕动物纹座屏',
+            meta: '战国时期 · 湖北江陵望山1号楚墓（与越王勾践剑同墓群出土）· 现藏湖北省博物馆',
+            desc: '国家禁止出境展览文物。在50×15厘米见方的空间里，运用圆雕、浮雕和透雕相结合的手法，共雕刻了4只凤凰、4只小鹿、2只青蛙、15条小蛇和26条蟒，总计55只形态各异的动物，错落交叉、回旋盘绕。核心为座屏中央的双凤争蛇，张力十足。堪称楚漆器艺术的瑰宝，是迄今最早最完整的漆木装饰品之一。',
+            img: 'images/04_zuoping.jpg'
+        },
+        {
+            title: '二十八星宿图漆衣箱',
+            meta: '战国早期（约公元前433年）· 湖北随州曾侯乙墓（1978年出土）· 现藏湖北省博物馆',
+            desc: '全球现存最早的二十八星宿完整实物图。箱盖以朱红线条勾勒，以北斗星为中心，二十八宿环绕排列，旁边绘有青龙、白虎等四象神兽。完整复刻了西周定型的星宿体系，是研究先秦天文学的无价之宝，也是漆器与科学结合的杰出代表。',
+            img: 'images/05_xingxiu_box.jpg'
+        },
+        {
+            title: '透雕漆木禁',
+            meta: '战国早期 · 湖北随州曾侯乙墓东室主棺旁（1978年出土）· 现藏湖北省博物馆',
+            desc: '整块厚木雕凿，透雕+浮雕+圆雕结合。禁面为"田"字格，四格透雕勾连纹，四角及四边中点浮雕龙纹（共8龙）。四腿圆雕兽形，兽首向外、兽足蹬地。黑地红纹，阴刻云纹朱绘。先秦漆木禁极为罕见（多为青铜禁），此件填补了周代"木禁礼制"空白，是战国木雕工艺标杆。通高52厘米，禁面55×55厘米。',
+            img: 'images/06_mu_jin.jpg'
+        },
+        {
+            title: '彩绘云纹漆鼎',
+            meta: '战国时期 · 湖北枣阳九连墩2号楚墓 · 现藏湖北省博物馆',
+            desc: '楚国漆器礼器的代表。器身以黑漆为地，上绘红色云纹，线条流畅飘逸。云纹是楚漆器中最常见的纹样之一，体现了楚人对天空、云气的浪漫想象。此器展示了楚国漆器从礼器向实用器过渡期间的高超工艺水平。',
+            img: 'images/07_yunwen_ding.jpg'
+        },
+        {
+            title: '彩绘漆木鹿',
+            meta: '战国早期 · 湖北随州曾侯乙墓（1978年出土）· 现藏湖北省博物馆',
+            desc: '整木雕凿的仿生漆器杰作。鹿身造型写实而略带夸张，四肢蜷卧，鹿首昂扬，鹿角分叉清晰。通体髹黑漆，以朱红、黄色彩绘斑纹。鹿在楚文化中是通灵神兽，此器可能是镇墓或祭祀用器，展现了楚人对自然生命的敬畏与热爱。',
+            img: 'images/08_mu_lu.jpg'
+        }
+    ];
+
+    // Lightbox functions
+    function openLightbox(index) {
+        const data = galleryData[index];
+        document.getElementById('lbTitle').textContent = data.title;
+        document.getElementById('lbMeta').textContent = data.meta;
+        document.getElementById('lbDesc').textContent = data.desc;
+        document.getElementById('lbImg').src = data.img;
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Close lightbox on background click
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+        if (e.target === this) closeLightbox();
+    });
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 80) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', function() {
+        navLinks.classList.toggle('open');
+    });
+
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.querySelectorAll('.fade-in, .timeline-item').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Parallax effect on hero
+    window.addEventListener('scroll', function() {
+        const hero = document.querySelector('.hero-content');
+        if (hero) {
+            const scrolled = window.scrollY;
+            hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            hero.style.opacity = 1 - scrolled / 700;
+        }
+    });
+</script>
+
+</body>
+</html>
